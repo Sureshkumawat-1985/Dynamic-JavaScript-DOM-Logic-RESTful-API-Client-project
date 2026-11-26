@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic JavaScript DOM Logic & RESTful API Client</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand__logo">JS</span>
+        <div>
+          <h1 class="brand__title">NovaStore API Client</h1>
+          <p class="brand__subtitle">Live FakeStoreAPI &bull; ES6+ Async &bull; Client State</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn--secondary" id="refreshBtn" title="Force fetch fresh data from API">
+          &#8635; Refresh API
+        </button>
+        <button class="btn btn--primary cart-trigger" id="cartToggleBtn" aria-label="Open Cart">
+          &#128722; Cart <span class="badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main-layout">
+    <!-- Error Banner (Hidden by default) -->
+    <div class="error-banner hidden" id="errorBanner" role="alert">
+      <div class="error-banner__content">
+        <strong>&#9888; Network / API Error:</strong>
+        <span id="errorMessage">Unable to load products from the server.</span>
+      </div>
+      <button class="btn btn--danger-outline" id="retryBtn">Retry Request</button>
+    </div>
+
+    <!-- Filter, Search & Sort Controls -->
+    <section class="controls-panel" aria-label="Product Filters and Sorting">
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input
+          type="search"
+          id="searchInput"
+          class="input-control"
+          placeholder="Search products by title or description..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="sort-box">
+        <label for="sortSelect" class="sort-label">Sort by:</label>
+        <select id="sortSelect" class="input-control">
+          <option value="featured">Featured (Default)</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Top Rated</option>
+          <option value="title-asc">Name: A &rarr; Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Dynamic Category Tabs -->
+    <nav class="category-tabs" id="categoryTabs" aria-label="Product Categories">
+      <button class="tab-btn is-active" data-category="all">All Products</button>
+    </nav>
+
+    <!-- Results Status Bar -->
+    <div class="status-bar">
+      <p id="resultsCount">Initializing API client...</p>
+      <span class="cache-pill" id="cacheStatus">State: Checking cache...</span>
+    </div>
+
+    <!-- Product Grid (Populated via JS / Skeletons) -->
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-drawer__header">
+      <h2>Your Saved Cart</h2>
+      <button class="btn-icon" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="cart-drawer__body" id="cartItemsContainer">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-total-row">
+        <span>Total Amount:</span>
+        <strong id="cartTotalAmount">$0.00</strong>
+      </div>
+      <div class="cart-footer-actions">
+        <button class="btn btn--secondary" id="clearCartBtn">Clear Cart</button>
+        <button class="btn btn--primary" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
